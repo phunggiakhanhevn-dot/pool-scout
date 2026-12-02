@@ -1,0 +1,10 @@
+[
+ {"id":"intro","text":"Every hour, hundreds of new tokens appear on Solana, and most of them are traps. Pool Scout is an agent that screens new pools by itself and writes a short memo for each one. The difference: it shows its work. Every number in every memo is a citation, and the agent audits itself before it publishes."},
+ {"id":"feed","text":"This is the live site. The agent runs as a Cloudflare cron job every thirty minutes, with no human in the loop. Each card is a memo it published on its own: a verdict, and the count of red, yellow and green findings."},
+ {"id":"memo","text":"Open one. The headline and every finding are built from claims. Click a number, and you see the exact CoinGecko API response it was read from: the endpoint, the time it was fetched, and the highlighted field. Pool age is computed from two fields, and the memo shows both."},
+ {"id":"chain","text":"Solana is part of the evidence. The agent reads the token's mint account over RPC, and checks the mint authority, the freeze authority and the Token-2022 extensions. Then it cross-checks CoinGecko's flags against the chain."},
+ {"id":"audit","text":"Before publishing, an auditor re-derives every claim from the stored evidence. Anyone can run it in the browser. If I tamper with one source value, the audit catches it, and a memo like this would be blocked, not published. There is no language model in the loop, so the agent cannot invent a number."},
+ {"id":"check","text":"You can point the agent at any token. Here is dogwifhat. It makes five tool calls, writes the memo, and audits it in a few seconds."},
+ {"id":"record","text":"The agent also grades itself. Six and twenty-four hours after each memo, it re-reads price and liquidity, and the track record shows how its calls turned out, including collapses. The agent log lists every run: pools seen, why some were rejected, and every tool call."},
+ {"id":"outro","text":"Pool Scout. CoinGecko Analyst endpoints, the Solana chain, and an audit on every number. The code is open source, and the app is live at pool dash scout dot surge dot s h. Data by CoinGecko API."}
+]

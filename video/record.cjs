@@ -1,0 +1,60 @@
+const { chromium } = require('../tools/pw.cjs');
+const fs = require('fs');
+const segs = JSON.parse(fs.readFileSync(__dirname + '/work/segments_timed.json'));
+const D = Object.fromEntries(segs.map((s) => [s.id, s.dur]));
+const BASE = process.env.BASE || 'https://pool-scout.surge.sh';
+const WIF = 'EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm';
+(async () => {
+  const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 720 }, recordVideo: { dir: __dirname + '/work/rec', size: { width: 1280, height: 720 } } });
+  const pg = await ctx.newPage(); const t0 = Date.now(); const marks = {};
+  const now = () => (Date.now() - t0) / 1000;
+  const until = async (id) => { const end = marks[id] + D[id] + 0.6; while (now() < end) await pg.waitForTimeout(100); };
+  await pg.goto(BASE + '/'); await pg.waitForSelector('.card', { timeout: 30000 }); await pg.waitForTimeout(1200);
+  marks.feed = now();
+  await pg.hover('.card >> nth=1'); await pg.waitForTimeout(2500); await pg.hover('.card >> nth=3'); await pg.waitForTimeout(2500);
+  await pg.evaluate(() => window.scrollTo({ top: 180, behavior: 'smooth' })); await pg.waitForTimeout(2500);
+  await until('feed');
+  // pick a memo that has the on-chain evidence
+  marks.memo = now();
+  await pg.evaluate(() => window.scrollTo({ top: 0, behavior: 'smooth' })); await pg.waitForTimeout(800);
+  const n = await pg.locator('.card').count();
+  for (let i = 0; i < n; i++) {
+    await pg.locator('.card').nth(i).click(); await pg.waitForTimeout(900);
+    const ok = await pg.evaluate(() => /Mint authority is/.test(document.querySelector('#memoBody').innerText));
+    if (ok) break; await pg.click('#close'); await pg.waitForTimeout(300);
+  }
+  await pg.waitForTimeout(1500);
+  await pg.locator('#memoBody .headline .c').nth(0).click(); await pg.waitForTimeout(5200);
+  await pg.locator('#memoBody .headline .c').nth(1).click(); await pg.waitForTimeout(3500);
+  await until('memo');
+  marks.chain = now();
+  const mintF = pg.locator('.finding', { hasText: 'Mint authority is' }).locator('.c').first();
+  await mintF.scrollIntoViewIfNeeded(); await pg.waitForTimeout(800); await mintF.click(); await pg.waitForTimeout(500);
+  await pg.evaluate(() => document.querySelector('#evSlot').scrollIntoView({ block: 'center', behavior: 'smooth' })); await pg.waitForTimeout(3500);
+  const xf = pg.locator('.finding', { hasText: 'authority flags match' });
+  if (await xf.count()) { await xf.first().scrollIntoViewIfNeeded(); await pg.waitForTimeout(2500); }
+  await until('chain');
+  marks.audit = now();
+  await pg.evaluate(() => document.querySelector('#auditSlot').scrollIntoView({ block: 'center', behavior: 'smooth' })); await pg.waitForTimeout(1200);
+  await pg.click('#reaudit'); await pg.waitForTimeout(3500);
+  await pg.click('#tamper'); await pg.waitForTimeout(500);
+  await pg.evaluate(() => document.querySelector('#auditSlot').scrollIntoView({ block: 'center', behavior: 'smooth' }));
+  await until('audit');
+  marks.check = now();
+  await pg.click('#close'); await pg.waitForTimeout(400);
+  await pg.evaluate(() => document.querySelector('#check').scrollIntoView({ behavior: 'smooth', block: 'start' })); await pg.waitForTimeout(900);
+  await pg.click('#mint'); await pg.type('#mint', WIF, { delay: 25 }); await pg.click('#go');
+  await pg.waitForSelector('#memoView:not([hidden])', { timeout: 60000 }); await pg.waitForTimeout(1500);
+  await until('check');
+  marks.record = now();
+  await pg.click('#close'); await pg.waitForTimeout(400);
+  await pg.evaluate(() => document.querySelector('#record').scrollIntoView({ behavior: 'smooth', block: 'start' })); await pg.waitForTimeout(6500);
+  await pg.evaluate(() => document.querySelector('#log').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  await until('record');
+  marks.outro = now(); marks.end = now();
+  await ctx.close(); await b.close();
+  const vids = fs.readdirSync(__dirname + '/work/rec').filter((f) => f.endsWith('.webm')).map((f) => __dirname + '/work/rec/' + f).sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+  fs.writeFileSync(__dirname + '/work/marks.json', JSON.stringify({ marks, video: vids[0] }, null, 1));
+  console.log(marks, vids[0]);
+})();

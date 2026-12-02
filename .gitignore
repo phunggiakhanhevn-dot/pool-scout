@@ -10,3 +10,4 @@ deploy/.wrangler/
 web/.surge/
 video/*.mp4
 web/demo.mp4
+deploy/node_modules
