@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pool Scout · a grounded Solana pool-screening agent</title>
+<meta name="description" content="An autonomous agent that screens new Solana pools every 30 minutes and writes memos where every number links to the CoinGecko API response or Solana account it came from.">
+<meta property="og:title" content="Pool Scout">
+<meta property="og:description" content="Autonomous Solana new-pool screening agent. Every number in every memo is traceable and audited.">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#5eead4" stroke-width="2"/><circle cx="16" cy="16" r="7" fill="none" stroke="#5eead4" stroke-width="1.5" opacity=".6"/><path d="M16 16 L26 9" stroke="#5eead4" stroke-width="2.2" stroke-linecap="round"/><circle cx="16" cy="16" r="2" fill="#5eead4"/></svg><b>Pool Scout</b></div>
+    <nav><a href="#feed">Memos</a><a href="#check">Check a token</a><a href="#record">Track record</a><a href="#log">Agent log</a><a href="https://github.com/phunggiakhanhevn-dot/pool-scout">GitHub</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <h1>An agent that shows its work.</h1>
+    <p class="lead">Every 30 minutes Pool Scout screens brand-new Solana pools, investigates the survivors with CoinGecko onchain data and the Solana chain itself, then writes a memo. <b>Every number in a memo is a citation</b> to the exact API response it came from, and an auditor re-derives each one before anything is published.</p>
+    <div id="status" class="status"><span class="pulse"></span><span id="statusText">Loading agent status…</span></div>
+  </section>
+
+  <section id="feed">
+    <h2>Latest memos <small id="feedCount"></small></h2>
+    <div id="cards" class="cards"><div class="muted">Loading…</div></div>
+  </section>
+
+  <section id="check">
+    <h2>Check any Solana token</h2>
+    <p class="muted">Paste a token mint address. The agent runs the same investigation live (about 5 tool calls) and audits its own memo.</p>
+    <form id="form" class="row"><input id="mint" placeholder="Token mint address, e.g. EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm" autocomplete="off" spellcheck="false"><button id="go">Investigate</button></form>
+    <div id="liveMsg" class="muted"></div>
+  </section>
+
+  <section id="record">
+    <h2>Track record</h2>
+    <p class="muted">The agent checks its own calls: 6 and 24 hours after each memo it re-reads the price and liquidity. "Collapsed" means price or liquidity fell 80% or more (or the token vanished from CoinGecko). Small samples early on; the table fills as the agent keeps running.</p>
+    <div id="stats"></div>
+  </section>
+
+  <section id="log">
+    <h2>Agent log</h2>
+    <p class="muted">What the cron job did on each run: how many pools it saw, why it rejected some, which memos it published and whether any were blocked by the audit.</p>
+    <div id="runs"></div>
+  </section>
+</main>
+
+<div id="memoView" class="overlay" hidden>
+  <div class="sheet">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div id="memoBody"></div>
+  </div>
+</div>
+
+<footer class="wrap foot">
+  <div>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> · Solana RPC (read-only) · Built by VN Data Tools for the Long Tail hackathon (AI Agents track).</div>
+  <div>Rule-based screen of public data at one moment in time. Not financial advice. The agent never holds funds, never signs, never trades.</div>
+</footer>
+<script src="config.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

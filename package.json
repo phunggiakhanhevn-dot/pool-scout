@@ -1,0 +1,9 @@
+{
+  "name": "pool-scout",
+  "version": "0.1.0",
+  "description": "Autonomous Solana new-pool screening agent. Every number in every memo is traceable to CoinGecko API responses or Solana accounts and audited before publishing.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": { "start": "node server.mjs", "scan": "node cli.mjs scan", "memo": "node cli.mjs memo", "test": "node --test test/*.test.mjs", "sync-web": "cp src/grounding.mjs web/grounding.mjs" },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,12 @@
+.env
+data/
+node_modules/
+video/work/
+SUBMIT.md
+private/
+*.log
+deploy/node_modules/
+deploy/.wrangler/
+web/.surge/
+video/*.mp4
+web/demo.mp4

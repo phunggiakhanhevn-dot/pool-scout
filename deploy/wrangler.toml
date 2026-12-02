@@ -1,0 +1,14 @@
+name = "pool-scout-api"
+main = "worker.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+COINGECKO_PLAN = "pro"
+
+[triggers]
+crons = ["*/30 * * * *"]
+
+[[kv_namespaces]]
+binding = "SCOUT"
+id = "2ee6dcb9301d4f1b8f5f55dea62137dd"
