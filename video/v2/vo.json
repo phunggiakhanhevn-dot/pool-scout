@@ -1,0 +1,66 @@
+[
+ {
+  "id": "hook",
+  "text": "This agent has followed up on ten brand-new Solana tokens. Within six hours, six had collapsed. It had marked four of those six as AVOID. And every number in its memos links back to the data it came from."
+ },
+ {
+  "id": "title",
+  "text": "This is Pool Scout. An autonomous agent for brand-new Solana pools, built on CoinGecko data."
+ },
+ {
+  "id": "loop",
+  "text": "Every thirty minutes, a Cloudflare cron job wakes the agent. It asks CoinGecko for Solana pools created in the last seventy-two hours, and simple rules drop the junk. For the survivors, it pulls token info, holders and candles from CoinGecko, and reads the mint account from Solana. Then it writes a memo, audits it, publishes it, and checks its own call later."
+ },
+ {
+  "id": "log",
+  "text": "Here is the latest run, from the public log. It saw forty new pools and rejected thirty-four. It published five memos, none blocked by the audit, in nineteen tool calls with zero failures."
+ },
+ {
+  "id": "feed",
+  "text": "Every memo lands in the feed with a verdict, avoid, caution or clear, and counts of red, yellow and green findings. There is no language model in the loop, so the agent cannot invent a figure."
+ },
+ {
+  "id": "later",
+  "text": "Six hours on, the card shows how the call turned out."
+ },
+ {
+  "id": "memo",
+  "text": "Open one. Buffett Inu got an AVOID. The ten biggest holders own seventy-two percent of the supply, and one holder alone owns thirty-eight percent."
+ },
+ {
+  "id": "evidence",
+  "text": "Every highlighted number is a citation. Click the thirty-eight percent, and the exact CoinGecko response opens: the endpoint, the time it was fetched, and the field it came from."
+ },
+ {
+  "id": "chain",
+  "text": "Solana is the second source. For this token, the agent read the mint account itself over RPC: mint authority, revoked. It checks CoinGecko's flags against the chain, and if they disagree, it reports the chain's answer."
+ },
+ {
+  "id": "audit",
+  "text": "Before publishing, an auditor re-derives every claim from the stored evidence, and scans the text for stray numbers. One failure blocks the memo."
+ },
+ {
+  "id": "tamper",
+  "text": "Change a source value in your browser, and the audit names the claims that no longer match."
+ },
+ {
+  "id": "outcome",
+  "text": "Six hours later, the agent re-read this token. Its liquidity was down one hundred percent, and the call is logged as collapsed."
+ },
+ {
+  "id": "check",
+  "text": "Try it yourself. Paste any Solana token address, and the agent runs the same investigation live, then audits its own memo."
+ },
+ {
+  "id": "record",
+  "text": "The track record is public. Of ten calls scored at six hours, four of six AVOID calls collapsed, and so did two of four CAUTION calls. It is a small sample, under a day old, and nothing is back-filled."
+ },
+ {
+  "id": "phone",
+  "text": "It works on a phone, too."
+ },
+ {
+  "id": "outro",
+  "text": "Pool Scout. Live now, open source, and free to use. Data by CoinGecko, built on Solana."
+ }
+]

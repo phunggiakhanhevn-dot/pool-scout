@@ -28,7 +28,7 @@ input:focus{outline:2px solid var(--acc);border-color:transparent}
 button{background:var(--acc);color:#04201c;border:0;border-radius:10px;padding:12px 20px;font-weight:700;font-size:15px;cursor:pointer}
 button:hover{filter:brightness(1.08)}button:disabled{opacity:.5}
 button.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc);padding:8px 14px;font-size:13px}
-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+table{width:100%;min-width:560px;border-collapse:collapse;font-size:14px;margin-top:10px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}th{color:var(--mut);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.05em}td.num{font-family:var(--mono)}
 .run{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;font-size:14px}
 .run .h{font-family:var(--mono);color:var(--acc);font-size:13px}.run .m{color:var(--mut);margin-top:3px}
@@ -50,3 +50,7 @@ sup.cn{font-size:10px;color:var(--mut);margin-left:1px}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tag{font-family:var(--mono);font-size:12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:3px 8px;color:#b9c7d4}.tag.bad{border-color:#f8717199;color:var(--r)}
 .foot{margin:60px auto 40px;color:var(--mut);font-size:13px;display:grid;gap:6px}
 @media(max-width:640px){nav a:not(:last-child){display:none}.row{flex-direction:column}}
+
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.status{border-radius:18px}
+@media(max-width:640px){h2{margin-top:34px}.sheet{padding:18px 14px}.mh h3{font-size:22px}.status{font-size:12px}.overlay{padding:14px 8px}}

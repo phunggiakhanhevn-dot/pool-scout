@@ -270,14 +270,18 @@ export async function scanOnce({ cg, rpc, store, nowMs = Date.now() }) {
 
 export function stats(idx) {
   const out = {};
+  const med = (a) => { const c = a.filter((x) => x !== null).sort((x, y) => x - y); return c.length ? c[Math.floor(c.length / 2)] : null; };
   for (const v of ['AVOID', 'CAUTION', 'CLEAR']) {
     const rows = idx.filter((m) => m.verdict === v);
     const h24 = rows.filter((m) => m.out?.h24);
-    const chg = h24.map((m) => m.out.h24.priceChg).filter((x) => x !== null).sort((a, b) => a - b);
+    const h6 = rows.filter((m) => m.out?.h6);
     out[v] = {
       calls: rows.length, scored24h: h24.length,
       collapsed: h24.filter((m) => m.out.h24.collapsed).length,
-      medianPriceChg24h: chg.length ? chg[Math.floor(chg.length / 2)] : null,
+      medianPriceChg24h: med(h24.map((m) => m.out.h24.priceChg)),
+      scored6h: h6.length,
+      collapsed6h: h6.filter((m) => m.out.h6.collapsed).length,
+      medianPriceChg6h: med(h6.map((m) => m.out.h6.priceChg)),
     };
   }
   return out;

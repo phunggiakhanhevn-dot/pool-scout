@@ -27,7 +27,7 @@ pools <72h)   trades       hourly candles,  (no free    from stored             
 3. **Investigate.** For up to 5 new tokens per run, the agent calls its tools: CoinGecko token info (holders, trust score, honeypot flag), top holders, hourly candles, and **the Solana mint account over RPC** (mint authority, freeze authority, Token-2022 extensions, transfer fee). It cross-checks CoinGecko's authority flags against the chain.
 4. **Write.** A rule engine turns the evidence into findings (red, yellow, green). Free text may not contain digits: every number is created by a *claim* that stores which evidence and field it reads.
 5. **Audit.** Before publishing, the auditor re-derives each claim from the stored evidence and also scans the free text for stray numbers. If anything fails, the memo is **blocked** and shows up in the agent log instead of the feed. You can re-run the audit in your own browser on any memo, and try a "tamper test" that changes one source value and watches the audit fail.
-6. **Follow up.** Six and 24 hours later the agent re-reads each token (`tokens/multi`) and records the price and liquidity change. The track-record table shows how AVOID, CAUTION and CLEAR calls actually turned out, including collapses.
+6. **Follow up.** Six and 24 hours later the agent re-reads each token (`tokens/multi`) and records the price and liquidity change. The track-record table shows, per verdict, how many calls were scored at 6 h and 24 h and how many collapsed (price or liquidity down 80% or more), so wrong calls are visible too.
 
 There is deliberately **no LLM** in the loop: the memo is rule-based, so it cannot invent a number. That is the point of this entry.
 
@@ -67,7 +67,9 @@ Node 18+ and no dependencies. Deploying your own copy to Cloudflare Workers (fre
 
 - The CoinGecko key lives only in `.env` (gitignored) and as a Worker secret. The browser talks to the Worker, which exposes read-only endpoints (`/api/feed`, `/api/memo/{mint}`, `/api/live?mint=`, `/api/log`), rate-limits live checks and only allows the hackathon site as an origin.
 - A memo is a screen of public data at one moment, not financial advice. CLEAR means "no red flags in these checks".
-- The track record is real and small at first. Nothing is back-filled.
+- The track record is real and small at first. Nothing is back-filled, and no memo is edited after it is published.
+- The first scan (4 memos) ran while the Solana RPC fallback was still being tuned, so those memos say the on-chain mint account "could not be read right now" instead of showing authorities. Every later memo includes the on-chain read. They are left as published.
+- The UI is responsive (checked at 390 px wide): the memo sheet, evidence boxes and track-record table all work on a phone.
 
 ## Built during the hackathon
 

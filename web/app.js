@@ -17,11 +17,12 @@ function renderCards(items) {
 }
 
 function renderStats(stats, total) {
+  const pc = (x) => x === null || x === undefined ? '–' : (x > 0 ? '+' : '') + x + '%';
   const rows = ['AVOID', 'CAUTION', 'CLEAR'].map((v) => {
     const s = stats[v];
-    return `<tr><td><span class="pill ${v}">${v}</span></td><td class="num">${s.calls}</td><td class="num">${s.scored24h}</td><td class="num">${s.scored24h ? s.collapsed + ' of ' + s.scored24h : '–'}</td><td class="num">${s.medianPriceChg24h === null ? '–' : (s.medianPriceChg24h > 0 ? '+' : '') + s.medianPriceChg24h + '%'}</td></tr>`;
+    return `<tr><td><span class="pill ${v}">${v}</span></td><td class="num">${s.calls}</td><td class="num">${s.scored6h || 0}</td><td class="num">${s.scored6h ? s.collapsed6h + ' of ' + s.scored6h : '–'}</td><td class="num">${s.scored24h}</td><td class="num">${s.scored24h ? s.collapsed + ' of ' + s.scored24h : '–'}</td><td class="num">${pc(s.scored24h ? s.medianPriceChg24h : null)}</td></tr>`;
   }).join('');
-  $('#stats').innerHTML = `<table><thead><tr><th>Verdict</th><th>Memos</th><th>Scored at 24h</th><th>Collapsed within 24h</th><th>Median price change at 24h</th></tr></thead><tbody>${rows}</tbody></table><p class="muted">${total} memos published so far. CLEAR means "no red flags in these checks", never "buy".</p>`;
+  $('#stats').innerHTML = `<div class="tablewrap"><table><thead><tr><th>Verdict</th><th>Memos</th><th>Scored at 6h</th><th>Collapsed by 6h</th><th>Scored at 24h</th><th>Collapsed by 24h</th><th>Median price change at 24h</th></tr></thead><tbody>${rows}</tbody></table></div><p class="muted">${total} memos published so far. CLEAR means "no red flags in these checks", never "buy".</p>`;
 }
 
 function renderLog(runs) {
